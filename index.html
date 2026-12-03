@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia de Segurança Digital</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barra de acessibilidade no topo -->
+  <div class="barra-acessibilidade">
+    <button onclick="alterarFonte(2)">A+ Aumentar</button>
+    <button onclick="alterarFonte(-2)">A- Diminuir</button>
+    <button class="btn-ouvir" onclick="lerEmVozAlta()">🔊 Ouvir Página</button>
+  </div>
+
+  <!-- Cabeçalho principal -->
+  <header class="cabecalho">
+    <h1>Guia de Segurança Digital</h1>
+    <p>Proteja-se e navegue com tranquilidade.</p>
+    <button class="btn-ajuda" onclick="abrirModal()">PRECISO DE AJUDA AGORA</button>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main>
+    <section class="secao-dicas">
+      <h2>Dicas Importantes</h2>
+      <hr class="linha-amarela">
+
+      <div class="card-dica">
+        <h3>1. Use senhas longas</h3>
+        <p>Prefira frases que você gosta em vez de apenas números. Exemplo: "EuAmoMinhaFamilia2024!".</p>
+      </div>
+
+      <div class="card-dica">
+        <h3>2. Desconfie de urgência</h3>
+        <p>Se alguém pedir dinheiro rápido dizendo que é emergência, pare e ligue para a pessoa antes.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de Ajuda (inicia oculto) -->
+  <div id="modal-fundo" class="modal-fundo oculto">
+    <div class="modal-caixa">
+      <h2>Central de Ajuda Rápida</h2>
+      <p><strong>Caiu em um golpe ou clicou em um link suspeito?</strong></p>
+      <ul>
+        <li>Desconecte o celular da internet (Wi-Fi e dados móveis).</li>
+        <li>Ligue imediatamente para o banco usando o número oficial no verso do cartão.</li>
+        <li>Peça ajuda a um familiar de confiança antes de fazer qualquer transferência.</li>
+      </ul>
+      <button class="btn-fechar" onclick="fecharModal()">Fechar</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
