@@ -1,24 +1,47 @@
-// Controle de tamanho da fonte (A+ e A-)
-let tamanhoAtual = 16;
+// MODAL DE AJUDA
+let btnAjuda = document.querySelector(".botao-ajuda");
+let btnFechar = document.querySelector(".botao-fechar");
+let modal = document.querySelector(".modal-fundo");
 
-function alterarFonte(valor) {
-  tamanhoAtual += valor;
-  if (tamanhoAtual < 12) tamanhoAtual = 12;
-  if (tamanhoAtual > 28) tamanhoAtual = 28;
-  document.body.style.fontSize = tamanhoAtual + "px";
+function abreModal() {
+  modal.style.display = "block";
 }
 
-// Controle do Modal de Ajuda
-function abrirModal() {
-  document.getElementById("modal-fundo").classList.remove("oculto");
+function fechaModal() {
+  modal.style.display = "none";
 }
 
-function fecharModal() {
-  document.getElementById("modal-fundo").classList.add("oculto");
+btnAjuda.addEventListener("click", abreModal);
+btnFechar.addEventListener("click", fechaModal);
+
+
+// TAMANHO DE FONTES
+let tamanhoFonteAtual = 16;
+const valorAdicionado = 2;
+const valorSubtraido = 2;
+
+let btnAumentaFonte = document.getElementById("btnAumentaTexto");
+let btnDiminuiFonte = document.getElementById("btnDiminuiTexto");
+
+btnAumentaFonte.addEventListener("click", aumentaFonte);
+btnDiminuiFonte.addEventListener("click", diminuiFonte);
+
+function aumentaFonte() {
+  tamanhoFonteAtual = tamanhoFonteAtual + valorAdicionado;
+  document.documentElement.style.fontSize = `${tamanhoFonteAtual}px`;
 }
 
-// Leitura em voz alta (iniciar, pausar e retomar)
+function diminuiFonte() {
+  tamanhoFonteAtual = tamanhoFonteAtual - valorSubtraido;
+  document.documentElement.style.fontSize = `${tamanhoFonteAtual}px`;
+}
+
+
+// LEITURA DE TELA
 let lendo = false;
+const btnLeitura = document.getElementById("btnVoz");
+
+btnLeitura.addEventListener("click", lerEmVozAlta);
 
 function finalizarLeitura() {
   lendo = false;
