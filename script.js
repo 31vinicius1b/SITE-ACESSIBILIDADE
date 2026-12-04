@@ -14,7 +14,6 @@ function fechaModal() {
 btnAjuda.addEventListener("click", abreModal);
 btnFechar.addEventListener("click", fechaModal);
 
-
 // TAMANHO DE FONTES
 let tamanhoFonteAtual = 16;
 const valorAdicionado = 2;
@@ -35,7 +34,6 @@ function diminuiFonte() {
   tamanhoFonteAtual = tamanhoFonteAtual - valorSubtraido;
   document.documentElement.style.fontSize = `${tamanhoFonteAtual}px`;
 }
-
 
 // LEITURA DE TELA
 let lendo = false;
