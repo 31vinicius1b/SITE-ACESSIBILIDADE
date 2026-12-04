@@ -1,96 +1,73 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Guia de Segurança Digital</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<script>
+    // MODAL DE AJUDA
+    let btnAjuda = document.querySelector(".botao-ajuda");
+    let btnFechar = document.querySelector(".botao-fechar");
+    let modal = document.querySelector(".modal-fundo");
 
-  <!-- MENU DE ACESSIBILIDADE SIMPLIFICADO COM ÍCONES -->
-  <nav class="barra-acessibilidade" aria-label="Controles de Acessibilidade">
-    <button id="btnAumentaTexto" class="botao-controle" title="Aumentar texto" aria-label="Aumentar texto">A+</button>
-    <button id="btnDiminuiTexto" class="botao-controle" title="Diminuir texto" aria-label="Diminuir texto">A-</button>
-    <button id="btnVoz" class="botao-controle botao-leitura" title="Ouvir ou pausar leitura da página" aria-label="Ouvir página">🔊</button>
-  </nav>
+    function abreModal() {
+      modal.style.display = "block";
+    }
 
-  <!-- Conteúdo principal envolvido pela tag <main> para a leitura -->
-  <main>
-    <!-- Cabeçalho / Banner principal -->
-    <header class="banner">
-      <h1>Guia de Segurança Digital</h1>
-      <p>Proteja-se e navegue com tranquilidade.</p>
-      <button class="botao-ajuda">PRECISO DE AJUDA AGORA</button>
-    </header>
+    function fechaModal() {
+      modal.style.display = "none";
+    }
 
-    <div class="conteudo-central">
-      <!-- Seção 1: Sinais de Golpe e Dicas Práticas -->
-      <section class="secao-dicas">
-        <h2>Sinais de Golpe e Dicas Importantes</h2>
-        <hr class="linha-amarela">
+    btnAjuda.addEventListener("click", abreModal);
+    btnFechar.addEventListener("click", fechaModal);
 
-        <div class="lista-cards">
-          <div class="card-dica">
-            <h3>1. Use senhas longas</h3>
-            <p>Prefira frases que você gosta em vez de apenas números. Exemplo: "EuAmoMinhaFamilia2024!".</p>
-          </div>
+    // TAMANHO DE FONTES
+    let tamanhoFonteAtual = 16;
+    const valorAdicionado = 2;
+    const valorSubtraido = 2;
 
-          <div class="card-dica">
-            <h3>2. Desconfie de urgência</h3>
-            <p>Se alguém pedir dinheiro rápido dizendo que é emergência, pare e ligue para a pessoa antes.</p>
-          </div>
+    let btnAumentaFonte = document.getElementById("btnAumentaTexto");
+    let btnDiminuiFonte = document.getElementById("btnDiminuiTexto");
 
-          <div class="card-dica">
-            <h3>3. Atenção a links falsos</h3>
-            <p>Mensagens sobre compras não reconhecidas ou prêmios no Pix costumam levar a páginas falsas para roubar dados.</p>
-          </div>
-        </div>
-      </section>
+    btnAumentaFonte.addEventListener("click", aumentaFonte);
+    btnDiminuiFonte.addEventListener("click", diminuiFonte);
 
-      <!-- Seção 2: Direitos na Internet -->
-      <section class="secao-dicas">
-        <h2>Seus Direitos na Internet</h2>
-        <hr class="linha-amarela">
+    function aumentaFonte() {
+      tamanhoFonteAtual = tamanhoFonteAtual + valorAdicionado;
+      document.documentElement.style.fontSize = `${tamanhoFonteAtual}px`;
+    }
 
-        <div class="caixa-direitos">
-          <h3>🛡️ LGPD (Lei Geral de Proteção de Dados)</h3>
-          <p>Protege suas informações pessoais (como CPF, telefone e endereço). Empresas e sites só podem coletar ou compartilhar seus dados com a sua autorização clara e para um motivo legítimo.</p>
-        </div>
+    function diminuiFonte() {
+      tamanhoFonteAtual = tamanhoFonteAtual - valorSubtraido;
+      document.documentElement.style.fontSize = `${tamanhoFonteAtual}px`;
+    }
 
-        <div class="caixa-direitos">
-          <h3>🌐 Marco Civil da Internet</h3>
-          <p>Garante a sua privacidade e liberdade de expressão online. Proíbe que provedores ou aplicativos vendam seu histórico de navegação sem o seu consentimento expresso.</p>
-        </div>
+    // LEITURA DE TELA
+    let lendo = false;
+    const btnLeitura = document.getElementById("btnVoz");
 
-        <div class="caixa-direitos">
-          <h3>🛒 Código de Defesa do Consumidor (CDC)</h3>
-          <p>Também vale para compras pela internet! Garante o <strong>direito de arrependimento</strong>: você pode cancelar qualquer compra online em até <strong>7 dias corridos</strong> após receber o produto e ter seu dinheiro de volta.</p>
-        </div>
-      </section>
-    </div>
+    btnLeitura.addEventListener("click", lerEmVozAlta);
 
-    <!-- Rodapé -->
-    <footer class="rodape">
-      <p>Projeto Educacional — Segurança Digital e Cidadania na Internet</p>
-    </footer>
-  </main>
+    function finalizarLeitura() {
+      lendo = false;
+    }
 
-  <!-- Modal de Ajuda -->
-  <div class="modal-fundo">
-    <div class="modal-conteudo">
-      <h2>Central de Ajuda Rápida</h2>
-      <p><strong>Recebeu uma mensagem suspeita ou clicou em um link estranho? Siga estes passos:</strong></p>
-      <ol>
-        <li>Não informe senhas, códigos do WhatsApp ou dados do cartão.</li>
-        <li>Desconecte o celular da internet (Wi-Fi e dados móveis) se baixou algum arquivo suspeito.</li>
-        <li>Ligue imediatamente para o seu banco usando apenas o número oficial no verso do cartão.</li>
-        <li>Peça ajuda a um familiar de confiança antes de fazer qualquer Pix ou pagamento.</li>
-      </ol>
-      <button class="botao-ajuda botao-fechar">Fechar</button>
-    </div>
-  </div>
+    function lerEmVozAlta() {
+      if (lendo === true) {
+        if (speechSynthesis.paused === true) {
+          speechSynthesis.resume();
+        } else {
+          speechSynthesis.pause();
+        }
+        return;
+      }
 
-  <script src="script.js"></script>
+      let conteudo = document.querySelector("main");
+      let texto = conteudo.innerText;
+      let fala = new SpeechSynthesisUtterance(texto);
+
+      fala.lang = "pt-BR";
+      fala.onend = finalizarLeitura;
+
+      speechSynthesis.cancel();
+      speechSynthesis.speak(fala);
+
+      lendo = true;
+    }
+  </script>
 </body>
 </html>
